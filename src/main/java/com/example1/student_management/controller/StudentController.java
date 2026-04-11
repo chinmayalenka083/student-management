@@ -1,5 +1,7 @@
 package com.example1.student_management.controller;
 import java.util.List;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -7,6 +9,7 @@ import com.example1.student_management.entity.Student;
 import com.example1.student_management.service.StudentService;
 
 @RestController
+@Slf4j
 @RequestMapping("/students")
 public class StudentController {
 
@@ -30,7 +33,9 @@ public class StudentController {
 
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id){
+        log.info("Deleting student with id {}", id);
         service.deleteStudent(id);
+        log.info("Successfully deleted student with id {}", id);
         return "Student Deleted";
     }
 
