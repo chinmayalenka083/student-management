@@ -28,6 +28,7 @@ public class StudentController {
 
     @GetMapping("/{id}")
     public Student getStudent(@PathVariable Long id){
+        log.info("Getting student with id {}", id);
         return service.getStudentById(id);
     }
 
